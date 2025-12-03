@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Custom Scrollbar Source Code</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            width: 90%;
+            margin: 20px auto;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 2.5rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .description {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 1.2rem;
+            line-height: 1.6;
+        }
+
+        .code-container {
+            background: #1e1e1e;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            overflow: auto;
+            max-height: 400px;
+            box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.5);
+        }
+
+        pre {
+            color: #f8f8f2;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            line-height: 1.5;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        .token-comment {
+            color: #6a9955;
+        }
+
+        .token-selector {
+            color: #d7ba7d;
+        }
+
+        .token-property {
+            color: #9cdcfe;
+        }
+
+        .token-value {
+            color: #ce9178;
+        }
+
+        .token-function {
+            color: #dcdcaa;
+        }
+
+        .scrollbar-demo {
+            height: 300px;
+            overflow-y: auto;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .demo-content {
+            height: 800px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+        }
+
+        .demo-item {
+            padding: 15px;
+            margin: 10px 0;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .demo-item:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateX(5px);
+        }
+
+        /* Custom Scrollbar Styles */
+        ::-webkit-scrollbar {
+            width: 12px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, #fdbb2d, #b21f1f);
+            border-radius: 10px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(135deg, #b21f1f, #fdbb2d);
+        }
+
+        .copy-btn {
+            background: linear-gradient(135deg, #fdbb2d, #b21f1f);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            margin: 10px 0;
+            transition: all 0.3s ease;
+        }
+
+        .copy-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .features {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            margin: 30px 0;
+        }
+
+        .feature {
+            flex: 1;
+            min-width: 200px;
+            text-align: center;
+            padding: 20px;
+            margin: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .feature:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .feature i {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        footer {
+            margin-top: 30px;
+            text-align: center;
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                width: 95%;
+                padding: 15px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .features {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Custom Scrollbar Source Code</h1>
+        
+        <p class="description">
+            This page demonstrates a custom scrollbar with gradient styling. 
+            Below you'll find the source code to implement this in your own projects.
+        </p>
+        
+        <div class="features">
+            <div class="feature">
+                <i>🎨</i>
+                <h3>Gradient Styling</h3>
+                <p>Beautiful gradient scrollbar thumb</p>
+            </div>
+            <div class="feature">
+                <i>📱</i>
+                <h3>Responsive</h3>
+                <p>Works on all screen sizes</p>
+            </div>
+            <div class="feature">
+                <i>⚡</i>
+                <h3>Lightweight</h3>
+                <p>Pure CSS, no JavaScript required</p>
+            </div>
+        </div>
+        
+        <h2>Demo</h2>
+        <div class="scrollbar-demo">
+            <div class="demo-content">
+                <div class="demo-item">Scrollable Item 1</div>
+                <div class="demo-item">Scrollable Item 2</div>
+                <div class="demo-item">Scrollable Item 3</div>
+                <div class="demo-item">Scrollable Item 4</div>
+                <div class="demo-item">Scrollable Item 5</div>
+                <div class="demo-item">Scrollable Item 6</div>
+                <div class="demo-item">Scrollable Item 7</div>
+                <div class="demo-item">Scrollable Item 8</div>
+                <div class="demo-item">Scrollable Item 9</div>
+                <div class="demo-item">Scrollable Item 10</div>
+                <div class="demo-item">Scrollable Item 11</div>
+                <div class="demo-item">Scrollable Item 12</div>
+                <div class="demo-item">Scrollable Item 13</div>
+                <div class="demo-item">Scrollable Item 14</div>
+                <div class="demo-item">Scrollable Item 15</div>
+            </div>
+        </div>
+        
+        <h2>Source Code</h2>
+        <button class="copy-btn" onclick="copyCode()">Copy CSS Code</button>
+        
+        <div class="code-container">
+            <pre><code>/* Custom Scrollbar Styles */
+<span class="token-comment">/* These styles will work in WebKit browsers (Chrome, Safari, Edge) */</span>
+<span class="token-selector">::-webkit-scrollbar</span> {
+    <span class="token-property">width</span>: <span class="token-value">12px</span>;
+}
+
+<span class="token-selector">::-webkit-scrollbar-track</span> {
+    <span class="token-property">background</span>: <span class="token-value">rgba(255, 255, 255, 0.1)</span>;
+    <span class="token-property">border-radius</span>: <span class="token-value">10px</span>;
+}
+
+<span class="token-selector">::-webkit-scrollbar-thumb</span> {
+    <span class="token-property">background</span>: <span class="token-function">linear-gradient</span>(<span class="token-value">135deg, #fdbb2d, #b21f1f</span>);
+    <span class="token-property">border-radius</span>: <span class="token-value">10px</span>;
+    <span class="token-property">border</span>: <span class="token-value">2px solid rgba(255, 255, 255, 0.2)</span>;
+}
+
+<span class="token-selector">::-webkit-scrollbar-thumb:hover</span> {
+    <span class="token-property">background</span>: <span class="token-function">linear-gradient</span>(<span class="token-value">135deg, #b21f1f, #fdbb2d</span>);
+}
+
+<span class="token-comment">/* For Firefox */
+/* Note: Firefox uses different properties */</span>
+<span class="token-selector">html</span> {
+    <span class="token-property">scrollbar-width</span>: <span class="token-value">thin</span>;
+    <span class="token-property">scrollbar-color</span>: <span class="token-value">#b21f1f rgba(255, 255, 255, 0.1)</span>;
+}</code></pre>
+        </div>
+        
+        <footer>
+            <p>Custom Scrollbar Source Code | Created with HTML & CSS</p>
+        </footer>
+    </div>
+
+    <script>
+        function copyCode() {
+            const code = `/* Custom Scrollbar Styles */
+/* These styles will work in WebKit browsers (Chrome, Safari, Edge) */
+::-webkit-scrollbar {
+    width: 12px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, #fdbb2d, #b21f1f);
+    border-radius: 10px;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(135deg, #b21f1f, #fdbb2d);
+}
+
+/* For Firefox */
+/* Note: Firefox uses different properties */
+html {
+    scrollbar-width: thin;
+    scrollbar-color: #b21f1f rgba(255, 255, 255, 0.1);
+}`;
+            
+            navigator.clipboard.writeText(code).then(() => {
+                const btn = document.querySelector('.copy-btn');
+                const originalText = btn.textContent;
+                btn.textContent = 'Code Copied!';
+                setTimeout(() => {
+                    btn.textContent = originalText;
+                }, 2000);
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,447 @@
+/* Import font */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+/* Reset dan global style */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: radial-gradient(circle at top, #0a0f29, #141a40 50%, #1d235a 100%);
+  color: #fff;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* ==== Efek Aurora / Cosmic Glow ==== */
+.bg-glow {
+  position: absolute;
+  top: -150px;
+  left: -100px;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(108, 99, 255, 0.4), rgba(255, 0, 150, 0.2), transparent);
+  filter: blur(150px);
+  animation: moveGlow 15s ease-in-out infinite alternate;
+  z-index: 0;
+}
+
+.bg-glow:nth-child(2) {
+  top: auto;
+  bottom: -100px;
+  right: -100px;
+  left: auto;
+  background: radial-gradient(circle, rgba(100, 200, 255, 0.4), rgba(255, 150, 255, 0.2), transparent);
+  animation-delay: 5s;
+}
+
+@keyframes moveGlow {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(200px, 150px) scale(1.2); }
+}
+
+/* ==== Efek Bintang ==== */
+.stars {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: url('images/stars.jpeg') repeat;
+  background-size: contain;
+  opacity: 0.35;
+  animation: twinkle 12s linear infinite;
+  z-index: 0;
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 0.7; }
+}
+
+/* Header */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 3rem;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+header nav ul {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+}
+
+header nav ul li a {
+  text-decoration: none;
+  color: #c9d1ff;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+header nav ul li a:hover,
+header nav ul li a.active {
+  color: #6ba3ff;
+}
+
+/* Auth Buttons */
+.auth-buttons button {
+  border: none;
+  border-radius: 25px;
+  padding: 0.5rem 1.2rem;
+  margin-left: 0.5rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.login-btn {
+  text-decoration: none;
+  background: transparent;
+  border: 1.5px solid #6ba3ff;
+  color: #ffffff;
+}
+
+.login-btn:hover {
+  background: #6ba3ff;
+  color: white;
+}
+
+.signup-btn {
+  background: linear-gradient(90deg, #4b7bec, #6ba3ff);
+  color: white;
+}
+
+.signup-btn:hover {
+  opacity: 0.85;
+}
+
+/* --- Carousel Section --- */
+.carousel {
+  position: relative;
+  overflow: hidden;
+  height: 450px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #0b1138, #1e1a56);
+  border-radius: 20px;
+  margin: 50px auto;
+  width: 90%;
+  box-shadow: 0 0 25px rgba(0, 0, 0, 0.3);
+  z-index: 2;
+}
+
+.slides {
+  display: flex;
+  transition: transform 0.6s ease-in-out;
+  width: 100%;
+}
+
+.slide {
+  min-width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 50px;
+  opacity: 0;
+  transform: translateX(100%);
+  transition: opacity 1s ease, transform 1s ease;
+}
+
+.slide.active {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.slide-content {
+  flex: 1;
+  color: white;
+  padding-right: 30px;
+}
+
+.slide-content h2 {
+  font-size: 2rem;
+  margin-bottom: 10px;
+  background: linear-gradient(90deg, #a259ff, #5ac8fa);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 0 10px rgba(138, 43, 226, 0.5);
+}
+
+.slide-content p {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #cfd8ff;
+  margin-bottom: 20px;
+}
+
+.read-more {
+  display: inline-block;
+  padding: 10px 20px;
+  border-radius: 30px;
+  background: linear-gradient(90deg, #6a5af9, #b86bff);
+  color: white;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 15px rgba(150, 100, 255, 0.3);
+}
+
+.read-more:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 20px #9d8eff;
+}
+
+/* --- Image Styling --- */
+.slide img {
+  width: 300px;
+  height: auto;
+  border-radius: 16px;
+  object-fit: cover;
+  box-shadow: 0 0 25px rgba(255, 255, 255, 0.2);
+}
+
+/* --- Carousel Buttons --- */
+.carousel-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255, 255, 255, 0.2);
+  border: none;
+  color: white;
+  font-size: 2rem;
+  padding: 8px 15px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: 0.3s;
+  backdrop-filter: blur(4px);
+}
+
+.carousel-btn:hover {
+  background: rgba(255, 255, 255, 0.4);
+}
+
+.carousel-btn.prev {
+  left: 20px;
+}
+
+.carousel-btn.next {
+  right: 20px;
+}
+
+/* Responsive Fix */
+@media (max-width: 768px) {
+  .slide {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .slide img {
+    width: 200px;
+    margin-top: 20px;
+  }
+}
+
+/* ===== Fanart Section ===== */
+.fanart-section {
+  position: relative;
+  margin: 60px auto;
+  padding: 40px;
+  width: 90%;
+  background: linear-gradient(145deg, #0b1138, #161d5f);
+  border-radius: 20px;
+  box-shadow: 0 0 25px rgba(100, 100, 255, 0.3);
+  z-index: 2;
+}
+
+.fanart-section h3 {
+  font-family: 'Poppins', sans-serif;
+  color: #fff;
+  font-size: 1.5rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.fanart-gallery {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 25px;
+  justify-content: center;
+}
+
+.fanart-item {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 16px;
+  padding: 15px;
+  width: 200px;
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.fanart-item:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 0 25px rgba(0, 102, 255, 0.5);
+}
+
+.fanart-item img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 8px;
+}
+
+.fanart-item p {
+  font-size: 0.9rem;
+  color: #cfd8ff;
+}
+
+.fanart-item span {
+  display: block;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.view-more-btn {
+  display: inline-block;
+  margin-top: 25px;
+  padding: 10px 25px;
+  border-radius: 25px;
+  background: linear-gradient(90deg, #6a5af9, #b86bff);
+  color: white;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 15px rgba(150, 100, 255, 0.3);
+}
+
+.view-more-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 20px #9d8eff;
+}
+
+/* Responsive layout */
+@media (max-width: 768px) {
+  .fanart-gallery {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .fanart-item {
+    width: 80%;
+  }
+}
+
+/* Info Cards */
+.info-cards-section {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  padding: 2rem 3rem;
+  position: relative;
+  z-index: 2;
+}
+
+.info-card {
+  background: rgba(255, 255, 255, 0.07);
+  border-radius: 16px;
+  padding: 1.2rem 1.5rem;
+  width: 280px;
+  box-shadow: 0 0 15px rgba(100, 150, 255, 0.1);
+  transition: 0.3s;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(6px);
+}
+
+.info-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 0 25px rgba(123, 97, 255, 0.4);
+}
+
+.info-card h4 {
+  font-size: 1.2rem;
+  margin-bottom: 0.5rem;
+  background: linear-gradient(90deg, #81c6ff, #d1b6ff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 0 8px rgba(160, 130, 255, 0.5);
+}
+
+.info-card p {
+  font-size: 0.9rem;
+  color: #c9d4ff;
+  line-height: 1.4;
+}
+
+footer {
+  width: 100%;
+  background: linear-gradient(to top, #0a0a2a, #1a1a3a);
+  color: #b8b8ff;
+  text-align: center;
+  padding: 20px 0;
+  font-size: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  position: relative;
+  overflow: hidden;
+}
+
+/* === Top Up page: refined cosmic vibe === */
+/* Top-up styles moved to internal <style> in page/topup.html */
+
+
+/* biar tulisan footer tetap di tengah dan gak terlalu mepet */
+footer p {
+  margin: 0 auto;
+  max-width: 900px;
+}
+
+/* efek bintang lembut di belakang footer */
+footer::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  height: 100%;
+  background: url('images/stars-bg.png') repeat;
+  background-size: cover;
+  opacity: 0.2;
+  z-index: 0;
+}
+
+/* Horizontal Scroll */
+.scroll-x {
+  display: flex;
+  overflow-x: auto;
+  gap: 20px;
+  padding-bottom: 10px;
+  scroll-behavior: smooth;
+  white-space: nowrap;
+}
+
+/* Hilangkan scrollbar tapi tetap bisa digeser */
+.scroll-x::-webkit-scrollbar {
+  height: 0;
+}
+
+/* Supaya item tidak mengecil */
+.scroll-x .fanart-item {
+  flex: 0 0 auto;
+  width: 220px; /* kamu bisa sesuaikan */
+}
